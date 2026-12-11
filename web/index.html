@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-sn - Espace commerçant</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <p class="brand">mcp-sn</p>
+    <button id="logout" class="ghost hidden">Sortir</button>
+  </div>
+</header>
+<main>
+<p id="msg" class="err" role="alert"></p>
+
+<section id="guest">
+  <h1>Espace commerçant</h1>
+  <div class="panel">
+  <h2>Inscrire mon commerce</h2>
+  <ol class="steps">
+    <li>Tu inscris ton commerce (ce formulaire).</li>
+    <li>Tu ajoutes tes produits, un par un ou en collant une liste.</li>
+    <li>Un client commande avec son assistant IA : tu vois la commande ici et tu l'acceptes ou la refuses.</li>
+  </ol>
+  <form id="signup">
+    <label>Nom du commerce<input name="name" required maxlength="80"></label>
+    <div class="row">
+      <label>Ville<input name="city" required value="Dakar"></label>
+      <label>Quartier<input name="area" required></label>
+    </div>
+    <label>Horaires (ex : 08:00-21:00)<input name="hours" required></label>
+    <label>Quartiers livrés (séparés par une virgule)<input name="deliveryAreas" required></label>
+    <label>Numéro WhatsApp (facultatif)<input name="contact" maxlength="30"></label>
+    <button>Créer mon commerce</button>
+  </form>
+  </div>
+  <div class="panel">
+  <h2>J'ai déjà un commerce</h2>
+  <form id="login">
+    <label>Mon code secret<input name="token" type="password" required autocomplete="off"></label>
+    <button>Entrer</button>
+  </form>
+  </div>
+</section>
+
+<section id="shop" class="hidden">
+  <div id="newtoken" class="token hidden"></div>
+  <h1 id="shopname"></h1>
+
+  <div class="cols">
+    <div class="panel">
+      <div class="head">
+        <h2>Commandes</h2>
+        <button id="refresh" class="ghost">Actualiser</button>
+      </div>
+      <div id="orders"></div>
+    </div>
+    <div class="panel">
+      <div class="head"><h2>Mes produits</h2></div>
+      <div id="products"></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h2>Ajouter un produit</h2>
+      <p class="lead">Même nom = le produit est mis à jour (prix, stock).</p>
+      <form id="addproduct">
+        <label>Nom<input name="name" required maxlength="80"></label>
+        <div class="row">
+          <label>Prix (FCFA)<input name="price" type="number" min="0" required></label>
+          <label>Unité<input name="unit" required value="pièce"></label>
+          <label>Stock<input name="stock" type="number" min="0" required></label>
+        </div>
+        <button>Enregistrer</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>Beaucoup de produits ? Colle ta liste</h2>
+      <p class="lead">Une ligne par produit : nom ; prix ; unité ; stock. Tu peux copier-coller depuis Excel ou charger un fichier .csv.</p>
+      <form id="bulk">
+        <label>Ta liste<textarea name="list" rows="6" placeholder="Riz parfumé 5 kg ; 4500 ; sac ; 20&#10;Huile 1 L ; 1500 ; bouteille ; 35"></textarea></label>
+        <label>ou un fichier<input name="file" type="file" accept=".csv,.txt"></label>
+        <button>Importer</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

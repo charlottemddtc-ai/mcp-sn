@@ -1,0 +1,106 @@
+/* mcp-sn : espace commerçant
+   Back-office sobre : fond gris clair, cartes à bordure fine, un seul accent vert profond,
+   police système. Aucune ressource externe (CSP default-src 'self'). */
+
+:root {
+  --bg: #f3f5f4;
+  --surface: #fff;
+  --text: #17201b;
+  --muted: #55625a;
+  --line: #d5dbd7;
+  --accent: #1b5e45;
+  --accent-dark: #124632;
+  --err: #a3001f;
+  --warn-bg: #fdf0d2; --warn-fg: #6b4a00;
+  --ok-bg: #dcefe4;   --ok-fg: #124632;
+  --no-bg: #f0e1e1;   --no-fg: #7a1f1f;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --r: 4px;
+  --gap: clamp(16px, 4vw, 32px);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background-color: var(--bg); background-image: radial-gradient(60vmax 60vmax at 0% 0%, rgba(27,94,69,.30), transparent 70%), radial-gradient(55vmax 55vmax at 100% 100%, rgba(110,190,160,.40), transparent 70%); background-repeat: no-repeat; background-attachment: fixed; color: var(--text); font: 400 16px/1.5 var(--font); overflow-wrap: break-word; }
+.hidden { display: none !important; }
+
+/* ---------- En-tête ---------- */
+.top { background: rgba(255,255,255,.7); border-bottom: 1px solid rgba(255,255,255,.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1120px; min-height: 56px; margin: 0 auto; padding: 0 var(--gap); }
+.brand { margin: 0; font-weight: 700; font-size: 1.05rem; color: var(--accent); }
+
+main { max-width: 1120px; margin: 0 auto; padding: 8px var(--gap) 56px; }
+
+/* ---------- Messages ---------- */
+.err { margin: 0; color: var(--err); }
+.err:not(:empty) { margin: 20px 0 0; padding: 12px 14px; border: 1px solid var(--err); border-radius: var(--r); background: #fff; }
+
+/* ---------- Titres et texte ---------- */
+h1 { margin: 28px 0 16px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+h2 { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+.lead { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+
+/* ---------- Panneaux ---------- */
+.panel { margin: 0 0 16px; padding: 20px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); border-radius: var(--r); box-shadow: 0 4px 24px rgba(18,70,50,.08); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.cols { display: grid; grid-template-columns: 1fr; gap: 0 16px; align-items: start; }
+#guest { max-width: 560px; margin: 0 auto; }
+#guest h1 { text-align: left; }
+.steps { margin: 12px 0 4px; padding-left: 1.25rem; color: var(--muted); font-size: .95rem; }
+.steps li { margin: 4px 0; }
+
+/* ---------- Formulaires ---------- */
+label { display: block; margin: 14px 0 0; font-weight: 600; font-size: .9rem; }
+input, textarea { display: block; width: 100%; margin-top: 6px; font: 400 1rem var(--font); color: var(--text); background: #fff; border: 1px solid #aeb8b2; border-radius: var(--r); }
+input { height: 44px; padding: 0 12px; }
+textarea { padding: 10px 12px; resize: vertical; }
+input[type="file"] { height: auto; min-height: 44px; padding: 9px 12px; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.row > * { flex: 1 1 120px; min-width: 0; }
+
+/* ---------- Boutons ---------- */
+button { display: inline-flex; align-items: center; justify-content: center; margin: 20px 0 0; min-height: 44px; padding: 0 20px; font: 600 .95rem var(--font); color: #fff; background: var(--accent); border: 1px solid var(--accent); border-radius: var(--r); cursor: pointer; transition: background-color .15s; }
+button:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+button.ghost { margin: 0; padding: 0 16px; color: var(--accent); background: transparent; border-color: #aeb8b2; }
+button.ghost:hover { background: var(--bg); border-color: var(--accent); }
+#guest form button { width: 100%; }
+
+/* ---------- Boutique connectée ---------- */
+.token { margin: 20px 0 0; padding: 14px 16px; background: var(--warn-bg); color: var(--warn-fg); border: 1px solid #e3c981; border-radius: var(--r); font-weight: 600; word-break: break-all; }
+
+/* Cartes : commandes et produits */
+#orders, #products { margin-top: 8px; }
+.card { margin: 10px 0 0; padding: 14px 16px; background: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.9); border-radius: var(--r); font-size: .95rem; }
+.card > div + div { margin-top: 2px; }
+#products .card { margin-top: 0; background: transparent; border-color: rgba(23,32,27,.12); border-width: 1px 0 0; border-radius: 0; padding: 12px 0; }
+#products .card:first-child { border-top: 0; }
+.card .state { display: inline-block; padding: 1px 10px; font-weight: 600; font-size: .78rem; border-radius: 99px; background: var(--warn-bg); color: var(--warn-fg); }
+.card.acceptee .state { background: var(--ok-bg); color: var(--ok-fg); }
+.card.refusee .state { background: var(--no-bg); color: var(--no-fg); }
+.card .total { margin-top: 8px; font-weight: 700; font-size: 1.25rem; }
+.card .when { margin-bottom: 6px; font-size: .85rem; color: var(--muted); }
+.card button { margin: 12px 8px 0 0; padding: 0 16px; }
+.card button.refusee { color: var(--no-fg); background: transparent; border-color: #aeb8b2; }
+.card button.refusee:hover { background: var(--no-bg); border-color: var(--no-fg); }
+#orders > p, #products > p { margin: 8px 0 0; color: var(--muted); }
+
+/* Repli : sans verre dépoli, fonds opaques */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top, .panel { background: var(--surface); border-color: var(--line); }
+  .card { background: var(--bg); border-color: var(--line); }
+}
+
+/* ---------- Écrans larges : on utilise la largeur ---------- */
+@media (min-width: 880px) {
+  .cols { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 1.75rem; }
+  .panel { padding: 24px; }
+  #guest .panel { padding: 28px; }
+}
+
+/* ---------- Un fondu discret, rien d'autre ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: fade .3s ease-out both; }
+}
+@keyframes fade { from { opacity: 0; } }

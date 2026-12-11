@@ -1,0 +1,29 @@
+[
+  {
+    "id": "boutique-demo-1",
+    "name": "Boutique Demo Parcelles",
+    "city": "Dakar",
+    "area": "Parcelles Assainies",
+    "hours": "08:00-21:00",
+    "deliveryAreas": ["Parcelles Assainies", "Grand Yoff"],
+    "payment": ["livraison"],
+    "products": [
+      { "id": "riz-5kg", "name": "Riz parfumé 5 kg", "price": 4500, "unit": "sac", "stock": 20 },
+      { "id": "huile-1l", "name": "Huile végétale 1 L", "price": 1500, "unit": "bouteille", "stock": 35 },
+      { "id": "sucre-1kg", "name": "Sucre 1 kg", "price": 800, "unit": "paquet", "stock": 0 }
+    ]
+  },
+  {
+    "id": "boutique-demo-2",
+    "name": "Épicerie Demo Medina",
+    "city": "Dakar",
+    "area": "Medina",
+    "hours": "07:30-22:00",
+    "deliveryAreas": ["Medina", "Plateau"],
+    "payment": ["livraison"],
+    "products": [
+      { "id": "riz-5kg", "name": "Riz brisé 5 kg", "price": 4200, "unit": "sac", "stock": 8 },
+      { "id": "lait-1l", "name": "Lait UHT 1 L", "price": 900, "unit": "brique", "stock": 40 }
+    ]
+  }
+]
